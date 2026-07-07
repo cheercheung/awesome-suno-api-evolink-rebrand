@@ -17,7 +17,12 @@ const task = await requestJson("https://api.evolink.ai/v1/audios/generations", {
   method: "POST",
   headers: {
     Authorization: `Bearer ${apiKey}`,
-    "Content-Type": "application/json"
+    "Content-Type": "application/json",
+    "X-EvoLink-Source": "skill",
+    "X-EvoLink-Skill": "suno-api-skill",
+    "X-EvoLink-Package": "evolink-suno-api",
+    "X-EvoLink-Campaign": "suno-api-skill",
+    "X-EvoLink-Touchpoint": "first-run"
   },
   body: JSON.stringify({
     model: "suno-v5-beta",
@@ -33,7 +38,14 @@ if (!task.id) {
 
 for (let attempt = 0; attempt < 160; attempt += 1) {
   const current = await requestJson(`https://api.evolink.ai/v1/tasks/${task.id}`, {
-    headers: { Authorization: `Bearer ${apiKey}` }
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      "X-EvoLink-Source": "skill",
+      "X-EvoLink-Skill": "suno-api-skill",
+      "X-EvoLink-Package": "evolink-suno-api",
+      "X-EvoLink-Campaign": "suno-api-skill",
+      "X-EvoLink-Touchpoint": "poll"
+    }
   });
 
   if (current.status === "completed") {

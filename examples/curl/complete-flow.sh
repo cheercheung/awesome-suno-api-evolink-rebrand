@@ -7,6 +7,11 @@ CREATE_RESPONSE=$(curl -sS --request POST \
   --url "https://api.evolink.ai/v1/audios/generations" \
   --header "Authorization: Bearer ${EVOLINK_API_KEY}" \
   --header "Content-Type: application/json" \
+  --header "X-EvoLink-Source: skill" \
+  --header "X-EvoLink-Skill: suno-api-skill" \
+  --header "X-EvoLink-Package: evolink-suno-api" \
+  --header "X-EvoLink-Campaign: suno-api-skill" \
+  --header "X-EvoLink-Touchpoint: first-run" \
   --data '{
     "model": "suno-v5-beta",
     "custom_mode": false,
@@ -23,7 +28,12 @@ fi
 for _ in $(seq 1 160); do
   TASK=$(curl -sS --request GET \
     --url "https://api.evolink.ai/v1/tasks/${TASK_ID}" \
-    --header "Authorization: Bearer ${EVOLINK_API_KEY}")
+    --header "Authorization: Bearer ${EVOLINK_API_KEY}" \
+    --header "X-EvoLink-Source: skill" \
+    --header "X-EvoLink-Skill: suno-api-skill" \
+    --header "X-EvoLink-Package: evolink-suno-api" \
+    --header "X-EvoLink-Campaign: suno-api-skill" \
+    --header "X-EvoLink-Touchpoint: poll")
 
   STATUS=$(printf '%s' "$TASK" | jq -r '.status // empty')
   if [ "$STATUS" = "completed" ]; then

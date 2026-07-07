@@ -1,6 +1,6 @@
 [English](./README.md) | [简体中文](./README.zh-CN.md) | [繁體中文](./README.zh-TW.md) | [Español](./README.es.md) | [Deutsch](./README.de.md) | [Français](./README.fr.md) | [日本語](./README.ja.md) | [한국어](./README.ko.md) | [Türkçe](./README.tr.md) | [Русский](./README.ru.md)
 
-# Awesome Suno API: 価格、モデル、サンプル、統合ガイド
+# Awesome Suno API: Pricing, Models, Examples, and Integration Guide
 
 <p align="center">
   <a href="https://evolink.ai/suno?utm_source=github&utm_medium=banner&utm_campaign=awesome-suno-api">
@@ -8,138 +8,285 @@
   </a>
 </p>
 
-この実践向けリポジトリは、開発者が Suno API pricing を理解し、model を比較し、1 回の API 呼び出しで AI music generation を導入できるようにするためのものです。
+<p align="center">
+  Compare Suno API pricing, choose the right Suno API model, and integrate AI music generation in one API call.
+</p>
 
-## Quick Start: 1 回の API 呼び出しで Suno API を導入
+<p align="left">
+  <a href="https://evolink.ai/suno?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api">View Suno API pricing</a> ·
+  <a href="https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=suno-api-skill">Get your API key</a> ·
+  <a href="https://docs.evolink.ai/en/api-manual/audio-series/suno/suno-music-generation?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api">Read Suno API docs</a>
+</p>
 
-1 回の API 呼び出しで Suno API を使えます。
+> **AI Agent?** Skip the README and use [llms-install.md](llms-install.md), or run `npx evolink-suno-api@latest --llms`.
+
+<!-- release-agent fixed anchors start -->
+<a id="menu"></a>
+<a id="agent-skill-first"></a>
+<a id="installation"></a>
+<a id="agent-auto-install"></a>
+<a id="getting-an-api-key"></a>
+<a id="api-quick-start"></a>
+<a id="full-first-run-flow"></a>
+<a id="api-reference"></a>
+<a id="showcase"></a>
+<a id="troubleshooting"></a>
+<a id="compatibility"></a>
+<a id="community"></a>
+<a id="license"></a>
+
+[EvoLink API key](https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=suno-api-skill)
+
+This key page handles sign in or create an account, key creation, and dashboard return on the same page.
+
+## Menu
+
+- [Agent Skill First](#agent-skill-first)
+- [Installation](#installation)
+- [Agent Auto-Install](#agent-auto-install)
+- [Getting an API Key](#getting-an-api-key)
+- [API Quick Start](#api-quick-start)
+- [Full First-Run Flow](#full-first-run-flow)
+- [API Reference](#api-reference)
+- [Showcase](#showcase)
+- [Troubleshooting](#troubleshooting)
+- [Compatibility](#compatibility)
+- [Community](#community)
+- [License](#license)
+
+## Agent Skill First
+
+Primary Agent install command:
 
 ```bash
+npx skills add https://github.com/Evolink-AI/awesome-suno-api
+```
+
+The npm installer is a fallback/direct CLI path:
+
+```bash
+npx evolink-suno-api@latest -y --path ~/.agents/skills --no-open
+```
+
+## Installation
+
+```bash
+npx skills add https://github.com/Evolink-AI/awesome-suno-api
+npx evolink-suno-api@latest -y --path ~/.agents/skills --no-open
+git clone https://github.com/Evolink-AI/awesome-suno-api.git
+```
+
+## Agent Auto-Install
+
+Agents should read [llms-install.md](llms-install.md), install the skill, show `EVOLINK_KEY_URL`, collect the key, save `ENV_VAR_EXPORT=export EVOLINK_API_KEY=your_key_here`, validate it with a non-generating endpoint such as the credits endpoint, and only then run a real generation call after owner approval.
+
+## Getting an API Key
+
+1. Open [EvoLink API key page](https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=suno-api-skill); the same page handles sign in or create an account when needed.
+2. Create a new key in Dashboard API Keys.
+3. Set it in your environment:
+
+```bash
+export EVOLINK_API_KEY=your_key_here
+```
+
+## API Quick Start
+
+Use `EVOLINK_API_KEY`, create a task, poll `/v1/tasks/{task_id}`, and inspect [task lifecycle](docs/task-lifecycle.md), [API reference](docs/api-reference.md), and [response schema](docs/response-schema.md).
+
+## Full First-Run Flow
+
+Run `bash examples/curl/complete-flow.sh`. It creates a task, polls `/v1/tasks/{task_id}`, handles `failed` status and timeout, then prints the completed Suno result data.
+
+## API Reference
+
+See [docs/api-reference.md](docs/api-reference.md), [docs/response-schema.md](docs/response-schema.md), [docs/errors.md](docs/errors.md), and [docs/callbacks.md](docs/callbacks.md).
+
+## 🖼️ Showcase
+
+| Music mode | Model | Good for |
+|---|---|---|
+| Simple prompt | `suno-v5-beta` | polished complete songs |
+| Custom lyrics/style | `suno-v4.5-beta` | controlled creator workflows |
+| Instrumental | `suno-v4-beta` | lower-cost background tracks |
+
+## Troubleshooting
+
+See [docs/errors.md](docs/errors.md). For `401` and `402`, check the [EvoLink API key page](https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=suno-api-skill).
+
+## Compatibility
+
+| Agent | Install Method |
+|---|---|
+| OpenClaw | `npx skills add https://github.com/Evolink-AI/awesome-suno-api` |
+| Claude Code | `npx evolink-suno-api@latest -y --path ~/.claude/skills --no-open` |
+| OpenCode | `npx evolink-suno-api@latest -y --path ~/.opencode/skills --no-open` |
+| Cursor | `npx evolink-suno-api@latest -y --path ~/.cursor/skills --no-open` |
+
+## Community
+
+- Docs: [Suno API docs](https://docs.evolink.ai/en/api-manual/audio-series/suno/suno-music-generation?utm_source=github&utm_medium=readme&utm_campaign=suno-api-skill)
+- EvoLink: [Create an API key](https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=suno-api-skill)
+
+<p align="center">Powered by EvoLink — Unified AI API Gateway</p>
+
+<p align="center"><a href="https://evolink.ai/suno?utm_source=github&utm_medium=readme&utm_campaign=suno-api-skill"><strong>EvoLink Suno API</strong></a></p>
+
+<!-- release-agent fixed anchors end -->
+
+---
+
+## EvoLink Quick Start
+
+Use Suno API in one API call.
+
+<p align="center">
+  <a href="https://evolink.ai/suno?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api"><strong>Model Page</strong></a> &nbsp;·&nbsp;
+  <a href="https://docs.evolink.ai/en/api-manual/audio-series/suno/suno-music-generation?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api"><strong>Docs</strong></a> &nbsp;·&nbsp;
+  <a href="https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=suno-api-skill"><strong>API Key</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/EvoLinkAI/evolink-media-mcp"><strong>Media MCP</strong></a> &nbsp;·&nbsp;
+  <a href="https://github.com/EvoLinkAI/awesome-ai-video-models-api-guide"><strong>Video Models</strong></a>
+</p>
+
+```bash
+export EVOLINK_API_KEY="your_key_here"
+
 curl --request POST \
   --url https://api.evolink.ai/v1/audios/generations \
   --header "Authorization: Bearer ${EVOLINK_API_KEY}" \
   --header 'Content-Type: application/json' \
   --data '{
     "model": "suno-v5-beta",
+    "custom_mode": false,
+    "instrumental": false,
     "prompt": "A cheerful summer pop song about road trips and freedom"
   }'
 ```
 
-<p align="left">
-  <a href="https://evolink.ai/suno?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api">Suno API Pricing を見る</a> ·
-  <a href="https://evolink.ai/signup?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api">API Key を取得</a> ·
-  <a href="https://docs.evolink.ai/en/api-manual/audio-series/suno/suno-music-generation?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api">API ドキュメントを読む</a>
-</p>
+## Full First-Run Flow
 
-## Suno API とは？
+Suno music generation is asynchronous. A production integration should create a task, store the task ID, poll or receive a callback, and then save the final audio URL.
 
-Suno API は、テキスト prompt から楽曲、ボーカル、lyrics ベースのトラック、instrumental music を生成できる AI 音楽生成 API です。EvoLink.ai を通じて、開発者は統一 API、透明な pricing、本番向けの統合方法で Suno music generation を利用できます。
+```bash
+export EVOLINK_API_KEY="your_key_here"
+bash examples/curl/complete-flow.sh
+```
 
-このリポジトリは次のような開発者向けです。
+Complete examples:
 
-- Suno API pricing を理解したい
-- Suno API models を比較したい
-- 品質、速度、コストに応じて最適な model を選びたい
-- 音楽アプリ、creator tools、AI workflows に Suno API を統合したい
+- [cURL complete flow](./examples/curl/complete-flow.sh)
+- [Python complete flow](./examples/python/complete_flow.py)
+- [JavaScript complete flow](./examples/javascript/complete-flow.mjs)
+
+## What Is Suno API?
+
+Suno API is an AI music generation API for creating songs, vocals, lyrics-based tracks, and instrumental music from text prompts. Through EvoLink.ai, developers can access Suno music generation with a unified API, transparent pricing, and production-friendly integration.
+
+This repository is built for developers who want to:
+
+- understand Suno API pricing
+- compare Suno API models
+- choose the best Suno API model for quality, speed, or cost
+- integrate Suno API into real-world music apps, creator tools, and AI workflows
 
 ## Suno API Pricing
 
-このセクションでは、Suno API pricing と EvoLink.ai で利用できる各 model の現在価格を説明します。
+This section explains Suno API pricing and the current cost of each supported model on EvoLink.ai.
 
-| Model | 価格 | 向いている用途 | メモ |
+| Model | Price | Best For | Notes |
 |---|---:|---|---|
-| `suno-v5-beta` | $0.1111 / song | 最高品質の生成 | 現時点で最も高品質 |
-| `suno-v4.5-beta` | $0.0833 / song | 品質とコストのバランス | 標準的なおすすめ |
-| `suno-v4.5plus-beta` | $0.0833 / song | 旧統合との互換性 | 移行向け |
-| `suno-v4.5all-beta` | $0.0833 / song | 幅広い互換ワークフロー | legacy naming 向け |
-| `suno-v4-beta` | $0.0556 / song | 低コスト生成 | 予算重視向け |
-
-> 価格は EvoLink.ai の最新 Suno 製品ページと一致している必要があります。pricing が変わった場合は、まずこの表を更新してください。
+| `suno-v5-beta` | $0.1111 / song | highest quality generations | best overall music quality |
+| `suno-v4.5-beta` | $0.0833 / song | balanced quality and cost | strong default choice |
+| `suno-v4.5plus-beta` | $0.0833 / song | balanced generation with broader compatibility | supports older integrations |
+| `suno-v4.5all-beta` | $0.0833 / song | broad compatibility workflows | legacy naming compatibility |
+| `suno-v4-beta` | $0.0556 / song | lower-cost generation | budget-friendly option |
 
 ## Suno API Models
 
 ### `suno-v5-beta`
-- **Best for:** 最高品質の楽曲生成
+- **Best for:** highest quality song generation
 - **Price:** $0.1111 / song
-- **Quality:** 高い
-- **Speed:** 中程度
-- **Supports vocals:** はい
-- **Supports instrumental:** はい
-- **Ideal use cases:** 高品質なデモ、creator apps、プレミアム音楽生成ワークフロー
+- **Quality:** high
+- **Speed:** medium
+- **Supports vocals:** yes
+- **Supports instrumental:** yes
+- **Ideal use cases:** polished demos, creator apps, premium music generation workflows
 
 ### `suno-v4.5-beta`
-- **Best for:** 品質とコストのバランス
+- **Best for:** strong quality-to-cost balance
 - **Price:** $0.0833 / song
-- **Quality:** 高い
-- **Speed:** 中程度
-- **Supports vocals:** はい
-- **Supports instrumental:** はい
-- **Ideal use cases:** 多くの本番アプリ、品質を保ちながらコストも重視した生成
+- **Quality:** high
+- **Speed:** medium
+- **Supports vocals:** yes
+- **Supports instrumental:** yes
+- **Ideal use cases:** most production apps, iteration with good output quality
 
 ### `suno-v4.5plus-beta`
-- **Best for:** 旧統合との互換性
+- **Best for:** compatibility with older integrations
 - **Price:** $0.0833 / song
-- **Quality:** 高い
-- **Speed:** 中程度
-- **Supports vocals:** はい
-- **Supports instrumental:** はい
-- **Ideal use cases:** 旧 Suno integration を EvoLink.ai に移行するチーム
+- **Quality:** high
+- **Speed:** medium
+- **Supports vocals:** yes
+- **Supports instrumental:** yes
+- **Ideal use cases:** teams migrating older Suno integrations to EvoLink.ai
 
 ### `suno-v4.5all-beta`
-- **Best for:** 広い互換性を必要とするワークフロー
+- **Best for:** broad compatibility workflows
 - **Price:** $0.0833 / song
-- **Quality:** 高い
-- **Speed:** 中程度
-- **Supports vocals:** はい
-- **Supports instrumental:** はい
-- **Ideal use cases:** legacy integration path と移行シナリオ
+- **Quality:** high
+- **Speed:** medium
+- **Supports vocals:** yes
+- **Supports instrumental:** yes
+- **Ideal use cases:** legacy integration paths and migration scenarios
 
 ### `suno-v4-beta`
-- **Best for:** 低コストの音楽生成
+- **Best for:** lower-cost music generation
 - **Price:** $0.0556 / song
-- **Quality:** 中程度
-- **Speed:** 中程度
-- **Supports vocals:** はい
-- **Supports instrumental:** はい
-- **Ideal use cases:** プロトタイピング、予算重視のアプリ、バッチ実験
+- **Quality:** medium
+- **Speed:** medium
+- **Supports vocals:** yes
+- **Supports instrumental:** yes
+- **Ideal use cases:** prototyping, budget-sensitive apps, batch generation experiments
 
 ## Suno API Model Comparison
 
-この比較表を使って、あなたのアプリに最適な Suno API model を選んでください。
+Use this comparison table to choose the best Suno API model for your app.
 
-| 必要なもの | 推奨 Model | 理由 |
+| If you need... | Recommended Model | Why |
 |---|---|---|
-| 最高の音楽品質 | `suno-v5-beta` | 現在のラインアップで最上位 |
-| 品質と価格の最良バランス | `suno-v4.5-beta` | 多くのアプリに適した強い標準選択 |
-| 最低コストの Suno API | `suno-v4-beta` | song あたりの価格が低い |
-| 旧統合との互換性 | `suno-v4.5plus-beta` / `suno-v4.5all-beta` | 移行がよりスムーズ |
-| 本番向けの安全な標準選択 | `suno-v4.5-beta` | 品質、コスト、互換性のバランスが良い |
+| the best music quality | `suno-v5-beta` | highest-end model in the current lineup |
+| the best balance of quality and price | `suno-v4.5-beta` | strong default choice for most apps |
+| the lowest Suno API cost | `suno-v4-beta` | cheaper per-song pricing |
+| compatibility with older integrations | `suno-v4.5plus-beta` / `suno-v4.5all-beta` | smoother migration path |
+| a safe default for production | `suno-v4.5-beta` | good mix of quality, cost, and compatibility |
 
-## Suno API の使い方
+## How to Use Suno API
 
-Suno API の利用は通常 4 ステップです。
+Using Suno API usually involves four steps:
 
-1. EvoLink.ai で API key を取得する
-2. 適切な Suno API model を選ぶ
-3. `POST /v1/audios/generations` に生成リクエストを送る
-4. `GET /v1/tasks/{task_id}` で結果が準備できるまで task status を確認する
+1. Get an API key from EvoLink.ai
+2. Choose the right Suno API model
+3. Send a generation request to `POST /v1/audios/generations`
+4. Poll task status from `GET /v1/tasks/{task_id}` until the result is ready
 
-Suno music generation は非同期です。create request はまず task ID を返し、その後に完成した音声結果を取得します。
+Suno music generation is asynchronous. The create request returns a task ID, and you fetch the completed audio result afterward.
 
-## リクエストモード
+## Request Modes
 
 ### Simple mode
-曲の構成をモデルに自動生成させたい場合は simple mode を使います。
+Use simple mode when you want the model to generate the song structure automatically.
 
 ```json
 {
   "model": "suno-v5-beta",
+  "custom_mode": false,
+  "instrumental": false,
   "prompt": "A cheerful summer pop song about road trips and freedom"
 }
 ```
 
 ### Custom mode
-title、style、lyrics、instrumental output を細かく制御したい場合は custom mode を使います。
+Use custom mode when you want more control over title, style, lyrics, or instrumental output.
 
 ```json
 {
@@ -153,7 +300,7 @@ title、style、lyrics、instrumental output を細かく制御したい場合�
 ```
 
 ### Instrumental generation
-instrumental 出力が必要な場合は `instrumental` を `true` に設定します。
+If you want instrumental output, set `instrumental` to `true`.
 
 ```json
 {
@@ -165,9 +312,9 @@ instrumental 出力が必要な場合は `instrumental` を `true` に設定し�
 }
 ```
 
-## タスクフロー
+## Task Workflow
 
-### 1. 生成タスクを作成する
+### 1. Create a generation task
 
 ```bash
 curl --request POST \
@@ -176,11 +323,13 @@ curl --request POST \
   --header 'Content-Type: application/json' \
   --data '{
     "model": "suno-v5-beta",
+    "custom_mode": false,
+    "instrumental": false,
     "prompt": "A cinematic orchestral song with emotional build-up"
   }'
 ```
 
-レスポンス例：
+Example response:
 
 ```json
 {
@@ -194,7 +343,7 @@ curl --request POST \
 }
 ```
 
-### 2. タスク状態を確認する
+### 2. Query task status
 
 ```bash
 curl --request GET \
@@ -202,7 +351,7 @@ curl --request GET \
   --header "Authorization: Bearer ${EVOLINK_API_KEY}"
 ```
 
-完了時のレスポンス例：
+Example completed response:
 
 ```json
 {
@@ -226,24 +375,36 @@ curl --request GET \
 }
 ```
 
-## 重要なパラメータ
+Detailed lifecycle docs:
 
-| パラメータ | 型 | 役割 |
+- [API Reference](./docs/api-reference.md)
+- [Response Schema](./docs/response-schema.md)
+- [Error Handling](./docs/errors.md)
+- [Callback / Webhook](./docs/callbacks.md)
+
+## Important Parameters
+
+| Parameter | Type | What it does |
 |---|---|---|
-| `model` | string | Suno API model を選択する |
-| `prompt` | string | prompt または lyrics 入力 |
-| `custom_mode` | boolean | 詳細制御を有効にする |
-| `instrumental` | boolean | instrumental のみを生成する |
-| `title` | string | custom mode での曲タイトル |
-| `style` | string | スタイルやジャンルのガイド |
-| `negative_tags` | string | 避けたいスタイルや特徴 |
-| `persona_id` | string | 以前作成した Suno persona を再利用する |
+| `model` | string | selects the Suno API model |
+| `prompt` | string | prompt or lyrics input |
+| `custom_mode` | boolean | enables fine-grained control |
+| `instrumental` | boolean | generates instrumental-only output |
+| `title` | string | song title in custom mode |
+| `style` | string | style or genre guidance |
+| `negative_tags` | string | styles or qualities to avoid |
+| `vocal_gender` | string | `m` or `f`; increases probability of requested vocal gender |
+| `style_weight` | number | style adherence weight from `0.0` to `1.0` |
+| `weirdness_constraint` | number | creativity/experimental weight from `0.0` to `1.0` |
+| `audio_weight` | number | audio feature weight from `0.0` to `1.0` |
+| `persona_id` | string | reuses a previously created Suno persona |
+| `persona_model` | string | `style_persona` or V5-only `voice_persona` |
 
-## Model 名の互換性
+## Model Name Compatibility
 
-古い model 名も引き続き使用可能で、自動的に対応する beta 版へマッピングされます。
+Older model names are still supported and mapped automatically to beta variants.
 
-| 旧名称 | 現在の互換バリアント |
+| Older Name | Current Compatible Variant |
 |---|---|
 | `suno-v5` | `suno-v5-beta` |
 | `suno-v4.5` | `suno-v4.5-beta` |
@@ -251,7 +412,7 @@ curl --request GET \
 | `suno-v4.5all` | `suno-v4.5all-beta` |
 | `suno-v4` | `suno-v4-beta` |
 
-## 言語別の Suno API サンプル
+## More Suno API Examples by Language
 
 - [Python Example](#suno-api-example-in-python)
 - [JavaScript Example](#suno-api-example-in-javascript)
@@ -276,6 +437,8 @@ create_resp = requests.post(
     headers=headers,
     json={
         "model": "suno-v5-beta",
+        "custom_mode": false,
+        "instrumental": false,
         "prompt": "An uplifting electronic pop track with bright melodies"
     }
 ).json()
@@ -304,6 +467,8 @@ const createResp = await fetch("https://api.evolink.ai/v1/audios/generations", {
   },
   body: JSON.stringify({
     model: "suno-v5-beta",
+    custom_mode: false,
+    instrumental: false,
     prompt: "An uplifting electronic pop track with bright melodies"
   })
 });
@@ -311,6 +476,8 @@ const createResp = await fetch("https://api.evolink.ai/v1/audios/generations", {
 const task = await createResp.json();
 console.log(task);
 ```
+
+For production-ready polling and error handling, use [examples/javascript/complete-flow.mjs](./examples/javascript/complete-flow.mjs).
 
 ### Suno API Example in TypeScript
 
@@ -352,7 +519,7 @@ func main() {
     panic("Set EVOLINK_API_KEY first")
   }
 
-  body := []byte(`{"model":"suno-v5-beta","prompt":"A dreamy indie pop song with warm synths"}`)
+  body := []byte(`{"model":"suno-v5-beta","custom_mode":false,"instrumental":false,"prompt":"A dreamy indie pop song with warm synths"}`)
   req, _ := http.NewRequest("POST", "https://api.evolink.ai/v1/audios/generations", bytes.NewBuffer(body))
   req.Header.Set("Authorization", "Bearer "+apiKey)
   req.Header.Set("Content-Type", "application/json")
@@ -366,9 +533,9 @@ func main() {
 }
 ```
 
-## Suno API のための良い Prompt
+## Best Prompts for Suno API
 
-より良い Suno API の出力を得るには、prompt に以下を含めると効果的です。
+For better Suno API output, prompts should describe:
 
 - genre
 - mood
@@ -377,52 +544,52 @@ func main() {
 - tempo
 - production feel
 
-prompt の例：
+Example prompt:
 
 ```text
 A dreamy indie pop song with soft female vocals, warm analog synths, gentle drums, and an emotional cinematic chorus
 ```
 
-lyrics を書く場合は、`[Verse]`、`[Chorus]`、`[Bridge]` のようなタグで構造を整理してください。
+If you are writing lyrics, structure them with tags like `[Verse]`, `[Chorus]`, and `[Bridge]`.
 
-## よくあるユースケース
+## Common Use Cases
 
-Suno API は次の用途に利用できます。
+Suno API can be used for:
 
-- AI 音楽アプリ
+- AI music apps
 - creator tools
 - lyric-to-song workflows
-- ソーシャル動画の背景音楽
-- ゲームのプロトタイプ
-- ポッドキャストのイントロ / アウトロ
-- ブランド向けコンテンツ生成
-- AI コンテンツ自動化パイプライン
+- social video background music
+- game prototypes
+- podcast intros and outros
+- branded content generation
+- AI content automation pipelines
 
 ## FAQ
 
-### Suno API とは何ですか？
-Suno API は、prompt や lyrics から楽曲、ボーカル、instrumental を生成できる AI 音楽生成 API です。
+### What is Suno API?
+Suno API is an AI music generation API for creating songs, vocals, and instrumentals from prompts or lyrics.
 
-### Suno API の料金はいくらですか？
-現在の EvoLink.ai 上の Suno API pricing は、model に応じて 1 song あたり $0.0556 から $0.1111 です。
+### How much does Suno API cost?
+Current Suno API pricing on EvoLink.ai ranges from $0.0556 to $0.1111 per song depending on the model.
 
-### どの Suno API model が最適ですか？
-最高品質を求めるなら `suno-v5-beta` を使ってください。コスト効率を重視するなら `suno-v4.5-beta` または `suno-v4-beta` が適しています。
+### Which Suno API model is best?
+If you want the highest quality, use `suno-v5-beta`. If you want better cost efficiency, use `suno-v4.5-beta` or `suno-v4-beta`.
 
-### Suno API は同期ですか？
-いいえ。Suno API の生成は非同期です。まず task を作成し、その後 `GET /v1/tasks/{task_id}` で状態を確認します。
+### Is Suno API synchronous?
+No. Suno API generation is asynchronous. You create a task first, then query task status via `GET /v1/tasks/{task_id}`.
 
-### Suno API で instrumental music は生成できますか？
-はい。`instrumental` を `true` に設定してください。通常は `custom_mode` と一緒に使います。
+### Can I generate instrumental music with Suno API?
+Yes. Set `instrumental` to `true`, typically in `custom_mode`.
 
-### Suno API で lyrics を使えますか？
-はい。custom mode では `prompt` フィールドを lyrics 入力として使えます。
+### Can I use lyrics with Suno API?
+Yes. In custom mode, the `prompt` field can be used as lyrics input.
 
-## 関連リンク
+## Related Links
 
 - [Suno API Pricing](https://evolink.ai/suno?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api)
-- [Get API Key](https://evolink.ai/signup?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api)
-- [Official Documentation](https://docs.evolink.ai/en/api-manual/audio-series/suno/suno-music-generation?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api)
+- [Get your API key](https://evolink.ai/dashboard/keys?utm_source=github&utm_medium=readme&utm_campaign=suno-api-skill)
+- [Read Suno API docs](https://docs.evolink.ai/en/api-manual/audio-series/suno/suno-music-generation?utm_source=github&utm_medium=readme&utm_campaign=awesome-suno-api)
 
 ## License
 

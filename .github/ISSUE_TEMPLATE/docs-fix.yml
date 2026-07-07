@@ -1,0 +1,19 @@
+name: Docs fix
+description: Suggest a documentation improvement
+title: "[Docs] "
+labels: ["docs"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is unclear or incorrect?
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: What should change?
+    validations:
+      required: true

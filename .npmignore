@@ -1,0 +1,12 @@
+.git/
+.github/
+API_REPO_AUDIT.md
+reports/
+README.*.md
+!README.md
+!README.npm.md
+.release/
+node_modules/
+*.tgz
+.DS_Store
+.env

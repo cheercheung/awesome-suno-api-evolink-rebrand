@@ -9,6 +9,11 @@ if not api_key:
 headers = {
     "Authorization": f"Bearer {api_key}",
     "Content-Type": "application/json",
+    "X-EvoLink-Source": "skill",
+    "X-EvoLink-Skill": "suno-api-skill",
+    "X-EvoLink-Package": "evolink-suno-api",
+    "X-EvoLink-Campaign": "suno-api-skill",
+    "X-EvoLink-Touchpoint": "first-run",
 }
 
 create_resp = requests.post(
@@ -34,7 +39,14 @@ if not task_id:
 for _ in range(160):
     poll_resp = requests.get(
         f"https://api.evolink.ai/v1/tasks/{task_id}",
-        headers={"Authorization": f"Bearer {api_key}"},
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "X-EvoLink-Source": "skill",
+            "X-EvoLink-Skill": "suno-api-skill",
+            "X-EvoLink-Package": "evolink-suno-api",
+            "X-EvoLink-Campaign": "suno-api-skill",
+            "X-EvoLink-Touchpoint": "poll",
+        },
         timeout=30,
     )
     if poll_resp.status_code >= 400:

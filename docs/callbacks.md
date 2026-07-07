@@ -4,7 +4,7 @@ Pass `callback_url` in the create request if you want EvoLink to notify your ser
 
 ```json
 {
-  "callback_url": "https://your-server.example.com/evolink-webhook"
+  "callback_url": "https://webhooks.evolink.ai/example/suno"
 }
 ```
 

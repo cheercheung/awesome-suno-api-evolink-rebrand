@@ -1,0 +1,41 @@
+{
+  "name": "evolink-suno-api",
+  "version": "1.0.0",
+  "description": "EvoLink Suno API quickstart and agent skill for AI music generation.",
+  "type": "commonjs",
+  "bin": {
+    "evolink-suno-api": "bin/cli.js"
+  },
+  "files": [
+    "README.md",
+    "README.npm.md",
+    "SKILL.md",
+    "llms-install.md",
+    "_meta.json",
+    "bin/",
+    "scripts/",
+    "docs/",
+    "examples/curl/",
+    "assets/banner.jpg",
+    "LICENSE"
+  ],
+  "keywords": [
+    "evolink",
+    "suno",
+    "suno-api",
+    "ai-music",
+    "agent-skill",
+    "openclaw"
+  ],
+  "author": "EvoLink",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Evolink-AI/awesome-suno-api.git"
+  },
+  "homepage": "https://evolink.ai/suno?utm_source=npm&utm_medium=package&utm_campaign=suno-api-skill",
+  "bugs": {
+    "url": "https://github.com/Evolink-AI/awesome-suno-api/issues"
+  },
+  "readmeFilename": "README.md"
+}
