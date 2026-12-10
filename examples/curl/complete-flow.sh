@@ -13,7 +13,7 @@ CREATE_RESPONSE=$(curl -sS --request POST \
   --header "X-EvoLink-Campaign: suno-api-skill" \
   --header "X-EvoLink-Touchpoint: first-run" \
   --data '{
-    "model": "suno-v5-beta",
+    "model": "suno-v6-beta",
     "custom_mode": false,
     "instrumental": false,
     "prompt": "A cheerful summer pop song about road trips and freedom"

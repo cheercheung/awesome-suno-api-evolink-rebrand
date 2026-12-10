@@ -1,17 +1,15 @@
 {
   "name": "suno-api-skill",
   "slug": "suno-api-skill",
-  "displayName": "Suno API Skill",
+  "displayName": "EvoLink AI Music API Skill",
   "version": "1.0.0",
   "ownerId": "kn74p4xy6sja0199cea53anecs81kqjs",
   "publishedAt": 1783435276529,
-  "description": "Generate Suno music through EvoLink API with agent-ready install, key handoff, and polling examples.",
+  "description": "Generate music through the EvoLink AI Music API with agent-ready installation, API key setup, and polling examples.",
   "provider": "EvoLink",
   "models": [
-    "suno-v5-beta",
-    "suno-v4.5-beta",
-    "suno-v4.5plus-beta",
-    "suno-v4.5all-beta",
-    "suno-v4-beta"
+    "suno-v6-beta",
+    "suno-v6-mini-beta",
+    "suno-v6-wild-beta"
   ]
 }

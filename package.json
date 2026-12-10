@@ -1,7 +1,7 @@
 {
   "name": "evolink-suno-api",
   "version": "1.0.0",
-  "description": "EvoLink Suno API quickstart and agent skill for AI music generation.",
+  "description": "EvoLink AI Music API quickstart and agent skill for AI music generation.",
   "type": "commonjs",
   "bin": {
     "evolink-suno-api": "bin/cli.js"
@@ -33,7 +33,7 @@
     "type": "git",
     "url": "git+https://github.com/Evolink-AI/awesome-suno-api.git"
   },
-  "homepage": "https://evolink.ai/suno?utm_source=npm&utm_medium=package&utm_campaign=suno-api-skill",
+  "homepage": "https://evolink.ai/ai-music-api?utm_source=npm&utm_medium=package&utm_campaign=suno-api-skill",
   "bugs": {
     "url": "https://github.com/Evolink-AI/awesome-suno-api/issues"
   },

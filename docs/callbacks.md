@@ -1,10 +1,10 @@
-# Suno API Callback / Webhook
+# EvoLink AI Music API Callback / Webhook
 
-Pass `callback_url` in the create request if you want EvoLink to notify your server about Suno task progress and completion.
+Pass `callback_url` in the create request if you want EvoLink to notify your server about music generation task progress and completion.
 
 ```json
 {
-  "callback_url": "https://webhooks.evolink.ai/example/suno"
+  "callback_url": "https://your-server.example.com/evolink-webhook"
 }
 ```
 
@@ -33,7 +33,7 @@ Example callback payload:
 {
   "id": "task-unified-xxx-yyy",
   "status": "completed",
-  "model": "suno-v5-beta",
+  "model": "suno-v6-beta",
   "results": [
     "https://media.evolink.ai/..."
   ]

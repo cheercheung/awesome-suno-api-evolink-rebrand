@@ -1,6 +1,6 @@
-# Suno API Skill
+# EvoLink AI Music API Skill
 
-Use this skill when the user wants to generate AI music, songs, vocals, lyrics-based tracks, or instrumental audio through EvoLink Suno API.
+Use this skill when the user wants to generate AI music, songs, vocals, lyrics-based tracks, or instrumental audio through the EvoLink AI Music API.
 
 ## Requirements
 
@@ -34,8 +34,8 @@ Validate the key with a non-generating endpoint such as the credits endpoint bef
 
 - Create task: `POST https://api.evolink.ai/v1/audios/generations`
 - Poll task: `GET https://api.evolink.ai/v1/tasks/{task_id}`
-- Default model: `suno-v5-beta`
-- Other models: `suno-v4.5-beta`, `suno-v4.5plus-beta`, `suno-v4.5all-beta`, `suno-v4-beta`
+- Default model: `suno-v6-beta`
+- Other models: `suno-v6-mini-beta`, `suno-v6-wild-beta`
 - Callback: pass `callback_url` in the create request.
 
 ## First Run

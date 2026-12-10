@@ -1,6 +1,6 @@
 # evolink-suno-api
 
-Agent-installable Suno API skill for EvoLink.
+Agent-installable skill for the EvoLink AI Music API.
 
 ```bash
 npx skills add https://github.com/Evolink-AI/awesome-suno-api

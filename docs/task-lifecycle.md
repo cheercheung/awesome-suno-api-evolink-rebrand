@@ -1,6 +1,6 @@
-# Suno Task Lifecycle
+# EvoLink AI Music Task Lifecycle
 
-Suno music generation is asynchronous.
+EvoLink AI Music generation is asynchronous.
 
 1. Create a task with `POST /v1/audios/generations`.
 2. Store the returned `id`.

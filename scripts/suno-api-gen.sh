@@ -4,7 +4,7 @@ set -euo pipefail
 : "${EVOLINK_API_KEY:?Set EVOLINK_API_KEY first}"
 
 PROMPT="${1:-A cheerful summer pop song about road trips and freedom}"
-MODEL="${SUNO_MODEL:-suno-v5-beta}"
+MODEL="${SUNO_MODEL:-suno-v6-beta}"
 
 CREATE_RESPONSE=$(curl -sS --request POST \
   --url "https://api.evolink.ai/v1/audios/generations" \

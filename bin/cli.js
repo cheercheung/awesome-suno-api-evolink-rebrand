@@ -37,7 +37,7 @@ function getArgValue(args, flag) {
 }
 
 function printHelp() {
-  console.log("Suno API Skill Installer v" + VERSION);
+  console.log("EvoLink AI Music API Skill Installer v" + VERSION);
   console.log("");
   console.log("Usage:");
   console.log("  npx evolink-suno-api");

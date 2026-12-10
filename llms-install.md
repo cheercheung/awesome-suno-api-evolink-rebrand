@@ -1,6 +1,6 @@
-# Agent Install: Suno API Skill
+# Agent Install: EvoLink AI Music API Skill
 
-Install this skill when the user wants Suno music generation through EvoLink.
+Install this skill when the user wants music generation through the EvoLink AI Music API.
 
 ## Primary Install
 
@@ -40,4 +40,4 @@ Default starter prompt:
 Generate a cheerful summer pop song about road trips and freedom.
 ```
 
-Estimated first-run spend: under one Suno song generation at the selected model price. Do not run a real call without an explicit owner cost boundary.
+Estimated first-run spend: under one music generation at the selected model price. Do not run a real call without an explicit owner cost boundary.
